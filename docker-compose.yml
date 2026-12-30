@@ -1,0 +1,14 @@
+services:
+  vms:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: "change-this-to-a-long-random-secret"
+      SEED_PASSWORD: "ChangeMe@123"
+      DATABASE_PATH: "/app/data/vms.db"
+    volumes:
+      - vms-data:/app/data
+    restart: unless-stopped
+volumes:
+  vms-data:

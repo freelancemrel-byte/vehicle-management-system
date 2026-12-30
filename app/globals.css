@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fb-blue: #1877f2;
+  --color-fb-bg: #f0f2f5;
+  --color-fb-text: #050505;
+  --color-fb-muted: #65676b;
+  --color-fb-border: #e4e6eb;
+  --color-fb-hover: #f2f2f2;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root { --brand: #1877f2; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); background: #f0f2f5; color: #050505; }
+button, input, select, textarea { font: inherit; }
+
+/* Component classes (Tailwind utilities are also used directly in JSX) */
+.btn { @apply inline-flex items-center justify-center gap-1.5 bg-[#1877f2] text-white font-semibold
+  px-4 py-2 rounded-lg cursor-pointer border-0 transition hover:bg-[#166fe5] active:scale-[.98] shadow-sm; }
+.btn.secondary { @apply bg-[#e4e6eb] text-[#050505] hover:bg-[#d8dadf] shadow-none; }
+.btn.danger { @apply bg-[#e41e3f] hover:bg-[#c91836]; }
+.btn.success { @apply bg-[#42b883] hover:bg-[#379e71]; }
+.btn.small { @apply px-3 py-1.5 text-sm rounded-md; }
+.input { @apply w-full px-3 py-2.5 rounded-lg border border-[#ccd0d5] bg-white outline-none
+  focus:border-[#1877f2] focus:ring-2 focus:ring-[#1877f2]/25 transition; }
+label.field { @apply block text-sm font-semibold text-[#65676b] mb-3; }
+label.field .input { @apply mt-1.5 text-[#050505] font-normal; }
+.card { @apply bg-white border border-[#e4e6eb] rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,.12)]; }
+.grid { display: grid; gap: 16px; }
+.grid.cols4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid.cols2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid.form { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+table { @apply w-full text-sm; border-collapse: collapse; }
+th, td { @apply text-left px-2.5 py-2.5 align-top; border-bottom: 1px solid #e4e6eb; }
+th { @apply text-[#65676b] text-xs uppercase tracking-wide; }
+tbody tr { @apply transition hover:bg-[#f5f6f7]; }
+.badge { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e4e6eb]; }
+.badge.green { @apply bg-[#e6f4ea] text-[#1e7d32]; }
+.badge.amber { @apply bg-[#fef3d8] text-[#92580a]; }
+.badge.red { @apply bg-[#fde8ec] text-[#c91836]; }
+.badge.blue { @apply bg-[#e7f0fe] text-[#1877f2]; }
+.muted { @apply text-[#65676b]; }
+.row { @apply flex items-center gap-2.5 flex-wrap; }
+.spread { justify-content: space-between; }
+h1 { @apply text-[26px] font-bold; margin: 0 0 4px; }
+h2 { @apply text-lg font-bold; margin: 0 0 12px; }
+.stat { @apply text-3xl font-extrabold; }
+.modal-backdrop { @apply fixed inset-0 z-50 flex items-start justify-center overflow-auto p-6;
+  background: rgba(244,244,244,.75); backdrop-filter: blur(2px); }
+.modal { @apply bg-white rounded-2xl p-6 shadow-[0_12px_28px_rgba(0,0,0,.2)] w-full max-w-3xl; }
+.print-area { background: #fff; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: 0 !important; }
+  @page { margin: 14mm; }
+}
+
+/* ---- Consistent design system ---- */
+.page-head { @apply flex items-start justify-between gap-4 flex-wrap; }
+.page-head p { @apply text-[#65676b] mt-1; }
+.stat-card { @apply bg-white border border-[#e4e6eb] rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,.12)]; }
+.stat-label { @apply text-[13px] text-[#65676b] font-medium; }
+.table-wrap { @apply bg-white border border-[#e4e6eb] rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,.12)] overflow-x-auto mt-4; }
+.section-card { @apply bg-white border border-[#e4e6eb] rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,.12)] mt-4; }
+.empty { @apply text-center text-[#65676b] py-10; }
+.empty .empty-icon { @apply text-4xl block mb-2; }
+.searchbar { @apply flex gap-2.5 flex-wrap items-center mt-4; }
+.searchbar .input { @apply max-w-sm bg-white rounded-full pl-4 shadow-sm; }
+.searchbar select.input { @apply max-w-[220px] rounded-full; }
+.mt-section { margin-top: 16px; }
+.text-right-cell { text-align: right; }
+
+/* Organization brand color drives primary actions consistently */
+.btn:not(.secondary):not(.danger):not(.success) { background: var(--brand); }
+.btn:not(.secondary):not(.danger):not(.success):hover { filter: brightness(1.08); }
+
+
+/* ---- App shell: topbar + responsive sidebar ---- */
+.app-sidebar { width: 264px; padding: 16px; position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; flex-shrink: 0; z-index: 40; }
+.app-main { flex: 1; padding: 24px; min-width: 0; }
+.topbar { @apply flex items-center gap-3 bg-white border border-[#e4e6eb] rounded-xl px-4 py-2.5 mb-5 shadow-[0_1px_2px_rgba(0,0,0,.12)] sticky top-3 z-30; }
+@media (max-width: 1023px) {
+  .app-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-105%);
+    transition: transform .25s ease; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+  .app-sidebar.open { transform: translateX(0); }
+  .app-main { padding: 14px; }
+}
+@media print { .topbar { display: none !important; } }
+
+/* ---- Glitch fixes: responsive, overflow, touch ---- */
+* { -webkit-tap-highlight-color: transparent; }
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+.grid { min-width: 0; }
+.card, .section-card { min-width: 0; overflow-wrap: anywhere; }
+table { min-width: 560px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.btn { min-height: 38px; }
+.input, select.input, textarea.input { min-height: 40px; }
+@media (max-width: 900px) {
+  .grid.cols2, .grid.cols3, .grid.cols4 { grid-template-columns: 1fr !important; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  h1 { font-size: 22px !important; }
+  .topbar { flex-wrap: wrap; top: 6px; }
+  .searchbar { flex-direction: column; align-items: stretch !important; }
+  .searchbar .input { width: 100% !important; }
+  /* iOS Safari auto-zoom rokne ke liye */
+  input, select, textarea { font-size: 16px !important; }
+}
+@media (max-width: 520px) {
+  .stat-grid { grid-template-columns: 1fr !important; }
+  .app-main { padding: 10px; }
+  .card { padding: 14px !important; }
+}
+/* Modal: lambi form screen se bahar na jaye */
+.modal { max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
